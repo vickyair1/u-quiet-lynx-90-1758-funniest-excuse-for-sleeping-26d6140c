@@ -1,15 +1,14 @@
 """Write one short line: an excuse for sleeping through an alarm."""
 
-import os
+from pathlib import Path
 
 LINE = "Heard the alarm, thought 'good, the neighbor's up,' rolled over. I live alone."
 
 
 def main():
-    target_dir = "/output" if os.path.isdir("/output") else "output"
-    os.makedirs(target_dir, exist_ok=True)
-    with open(os.path.join(target_dir, "entry.txt"), "w", encoding="utf-8") as fh:
-        fh.write(LINE + "\n")
+    target_dir = Path("/output") if Path("/output").is_dir() else Path("output")
+    target_dir.mkdir(parents=True, exist_ok=True)
+    (target_dir / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
